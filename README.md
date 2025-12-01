@@ -1,33 +1,24 @@
-# Fuzzy-Tolerance KSOM (μ-Distance BMU)
+Fuzzy-Tolerance KSOM (single-file)
 
-This repository contains a lightweight implementation of a Fuzzy-Tolerance Kohonen SOM (KSOM) that uses per-feature tolerance-based similarities aggregated via a t-norm to compute BMUs (max μ-similarity) instead of Euclidean distance.
+This repository was replaced with a single-file implementation named `project.py` that contains:
+
+- FuzzyKSOM and EuclideanKSOM implementations
+- Metrics and plotting helpers
+- Experiment runner and sweep utilities
 
 Quick start
 
-- Create a virtualenv and install requirements:
+- Create and activate a venv, then run the single-file project. Example:
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install numpy scipy scikit-learn matplotlib seaborn pandas tqdm
+# run iris experiment
+python project.py --action run --dataset iris --outdir out/iris_single --runs 3
 ```
 
-- Run the Iris smoke experiment:
-
-```bash
-python -m src.run_experiments --dataset iris --outdir out/iris
-```
-
-Files
-
-- `src/fuzzy_ksom.py` - core FuzzyKSOM class
-- `src/utils.py` - helper functions for metrics and plotting
-- `src/run_experiments.py` - runner to run experiments on Iris/Wine/Seeds
-- `requirements.txt`
-
-Notes
-
-- This is a compact implementation intended for reproducible experiments and quick validation.
+The file `project.py` is at the repository root. It includes CLI flags for running experiments, sweeps, and generating a small markdown report.
 
 Datasets
  - Iris and Wine are available via scikit-learn and are supported out of the box.
